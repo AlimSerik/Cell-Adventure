@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Cell : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float moveSpeed = 2f;
     private bool isGliding = false;
     private bool isTorn = false;
     private bool touch = false;
@@ -39,10 +39,10 @@ public class Cell : MonoBehaviour
     private void ToggleTorn()
     {
         isTorn = !isTorn;
-        if (isTorn && touch)
+        if (isTorn || touch)
         {
             isGliding = false;
-            rb.gravityScale = 0f;
+            rb.gravityScale = 1f;
             rb.linearVelocity = Vector2.zero;
         } else
         {
