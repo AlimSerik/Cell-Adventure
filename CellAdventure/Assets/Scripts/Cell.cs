@@ -68,6 +68,11 @@ public class Cell : MonoBehaviour
         }
     }
 
+    public void Die()
+    {
+        gameObject.SetActive(false);
+    }
+
     private void Update()
     {
         Vector2 move = moveAction.ReadValue<Vector2>();
