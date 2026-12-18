@@ -4,10 +4,12 @@ using UnityEngine.InputSystem;
 public class Cell : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private AudioClip tornSound;
     private bool isGliding = false;
     private bool isTorn = false;
     private bool touch = false;
 
+    private AudioSource audioSource;
     private MovingPlatform currentPlatform;
     private Rigidbody2D rb;
     private InputAction moveAction, tornAction, glideAction;
@@ -18,6 +20,7 @@ public class Cell : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Player/Move");
         tornAction = InputSystem.actions.FindAction("Player/Crouch");
         glideAction = InputSystem.actions.FindAction("Player/Jump");
+        audioSource = GetComponent<AudioSource>();
 
         glideAction.performed += _ => ToggleGlider();
         tornAction.performed += _ => ToggleTorn();
@@ -44,6 +47,7 @@ public class Cell : MonoBehaviour
             isGliding = false;
             rb.gravityScale = 1f;
             rb.linearVelocity = Vector2.zero;
+            audioSource.PlayOneShot(tornSound);
         } else
         {
             rb.gravityScale = 1f;
